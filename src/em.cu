@@ -577,7 +577,8 @@ int main(int argc, char **argv)
             auto values = read<double>(input_rhs, h.ne);
             for (double &v : values)
             {
-                if (!std::isfinite(v)) throw std::runtime_error("Nonfinite distributed source");
+                if (!std::isfinite(v))
+                    throw std::runtime_error("Nonfinite distributed source");
                 v *= mean;
             }
             s.rhs.put(values);
