@@ -14,6 +14,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 import yaml
 
+from solver_paths import default_solver_path
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -416,7 +418,7 @@ def main():
     p.add_argument('--transient',action='store_true',help='Solve physical time evolution with CUDA, not nonlinear-iteration playback')
     p.add_argument('--cooling',choices=('air','liquid'),help='Override thermal.cooling.mode without editing the air settings')
     p.add_argument('--compare',action='store_true',help='Run identical steady-state cases for both cooling modes and compare converged outputs')
-    p.add_argument('--solver',type=Path,default=ROOT/'build'/'thermal')
+    p.add_argument('--solver',type=Path,default=default_solver_path('thermal'))
     p.add_argument('--prepare-only',action='store_true')
     p.add_argument('--postprocess-only',action='store_true')
     a=p.parse_args()

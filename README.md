@@ -83,6 +83,8 @@ These are preliminary model predictions using assumed internal geometry and mate
 
 Requires an NVIDIA CUDA GPU (compute capability 6.0+), CUDA toolkit, CMake, and `uv`. Copy `config.example.yaml` to local `config.yaml` and supply the missing geometry, material, and operating parameters; the public template is intentionally incomplete.
 
+### Ubuntu
+
 ```sh
 cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=native
 cmake --build build -j 2
@@ -94,5 +96,22 @@ uv run python/em.py
 uv run python/visualize.py output/thermal/temperature.vtu
 uv run python/em_view.py output/em/magnetic.vtu
 ```
+
+### Windows PowerShell
+
+Install Visual Studio 2022 or its Build Tools with the Desktop development with C++ workload. Then install a compatible NVIDIA CUDA Toolkit with Visual Studio integration. See the [NVIDIA CUDA installation guide for Windows](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/).
+
+Open a new PowerShell window after installing CUDA so it picks up the toolkit environment variables. Run from the repository root. The separate `build-windows` directory keeps the Windows CMake cache and executables apart from the Ubuntu build.
+
+```powershell
+uv sync --locked
+uv run python -m unittest discover -s tests -p "test_*em*.py"
+cmake -S . -B build-windows -G "Visual Studio 17 2022" -A x64 -DCMAKE_CUDA_ARCHITECTURES=native
+cmake --build build-windows --config Release --parallel 2
+.\build-windows\thermal.exe --self-test
+.\build-windows\em.exe --self-test
+```
+
+For a full simulation, copy the template to `config.yaml` if you haven't done so already, fill in the required parameters, and supply `data/footprint.json`. These inputs are also required by the PCB and buck interconnect tests. Then run the same simulation commands shown above. The Python drivers use the Windows executables in `build-windows` by default.
 
 Implementation: [thermal CUDA solver](src/thermal.cu), [magnetic CUDA solver](src/em.cu), and [Python modeling tools](python/).

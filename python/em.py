@@ -9,6 +9,7 @@ import sys
 import numpy as np
 import yaml
 from geometry import ROOT
+from solver_paths import default_solver_path
 from em_mesh import prepare
 
 OUTPUT_FILES=('B_dc.bin','B_series.bin','B_series.partial','A_edges.bin','current.bin','times.bin','solution.json','magnetic.vtu','report.json','summary.png','leakage_planes.npz','leakage.png')
@@ -207,7 +208,7 @@ def compare(config,args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--config',type=Path,default=ROOT/'config.yaml');p.add_argument('--output',type=Path,default=ROOT/'output/em');p.add_argument('--executable',type=Path,default=ROOT/'build/em')
+    p.add_argument('--config',type=Path,default=ROOT/'config.yaml');p.add_argument('--output',type=Path,default=ROOT/'output/em');p.add_argument('--executable',type=Path,default=default_solver_path('em'))
     p.add_argument('--pcb',action='store_true',help='Full PCB geometry is included by default')
     action=p.add_mutually_exclusive_group();action.add_argument('--validate-module',action='store_true');action.add_argument('--benchmark',action='store_true');action.add_argument('--validate',action='store_true');action.add_argument('--compare',action='store_true');action.add_argument('--postprocess-only',action='store_true')
     p.add_argument('--prepare-only',action='store_true');p.add_argument('--reuse-mesh',type=Path);p.add_argument('--size',type=float);p.add_argument('--padding',type=float)
